@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Todo App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="todo-container">
+
+    <h1>My Todo App</h1>
+
+    <!-- Form Section -->
+    <div class="todo-form">
+      <input type="text" id="todo-input" placeholder="Enter your task">
+      <button id="add-btn">Add</button>
+    </div>
+
+    <!-- Todo List -->
+    <div class="todo-list" id="todo-list">
+
+      <div class="todo-item">
+        <span>Frontend Development</span>
+        <button class="delete-btn">Delete</button>
+      </div>
+
+      <div class="todo-item">
+        <span>Learn JavaScript</span>
+        <button class="delete-btn">Delete</button>
+      </div>
+
+      <div class="todo-item">
+        <span>Practice CSS</span>
+        <button class="delete-btn">Delete</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const addBtn = document.getElementById("add-btn");
+    const todoInput = document.getElementById("todo-input");
+    const todoList = document.getElementById("todo-list");
+
+    // Add Task
+    addBtn.addEventListener("click", function(){
+
+      if(todoInput.value === ""){
+        alert("Please enter a task");
+        return;
+      }
+
+      const todoItem = document.createElement("div");
+      todoItem.classList.add("todo-item");
+
+      todoItem.innerHTML = `
+        <span>${todoInput.value}</span>
+        <button class="delete-btn">Delete</button>
+      `;
+
+      todoList.appendChild(todoItem);
+
+      todoInput.value = "";
+
+      const deleteBtn = todoItem.querySelector(".delete-btn");
+
+      deleteBtn.addEventListener("click", function(){
+        todoItem.remove();
+      });
+
+    });
+
+    // Delete Existing Tasks
+    const deleteButtons = document.querySelectorAll(".delete-btn");
+
+    deleteButtons.forEach(function(button){
+
+      button.addEventListener("click", function(){
+        button.parentElement.remove();
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    background:linear-gradient(
+        135deg,
+        #1e3c72,
+        #2a5298,
+        #6dd5ed
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.todo-container{
+
+    width:100%;
+    max-width:450px;
+
+    background:rgba(255,255,255,0.95);
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+
+    text-align:center;
+    margin-bottom:25px;
+    color:#222;
+}
+
+.todo-form{
+
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.todo-form input{
+
+    flex:1;
+
+    padding:12px;
+
+    border:1px solid #bbb;
+
+    border-radius:8px;
+
+    outline:none;
+
+    font-size:16px;
+}
+
+.todo-form input:focus{
+
+    border:2px solid #2196f3;
+}
+
+.todo-form button{
+
+    padding:12px 18px;
+
+    border:none;
+
+    background:#2196f3;
+
+    color:white;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.todo-form button:hover{
+
+    background:#1565c0;
+}
+
+.todo-list{
+
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.todo-item{
+
+    background:#f4f7fb;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    transition:0.3s;
+}
+
+.todo-item:hover{
+
+    background:#e8f0fe;
+}
+
+.todo-item span{
+
+    color:#333;
+    font-size:16px;
+}
+
+.delete-btn{
+
+    background:#ff3d3d;
+
+    color:white;
+
+    border:none;
+
+    padding:8px 14px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.delete-btn:hover{
+
+    background:#c62828;
+}
+
+@media(max-width:600px){
+
+    .todo-form{
+
+        flex-direction:column;
+    }
+
+    .todo-item{
+
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+    }
+
+    .delete-btn{
+
+        width:100%;
+    }
+
+}
